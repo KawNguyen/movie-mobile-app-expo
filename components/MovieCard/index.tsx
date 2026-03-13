@@ -1,7 +1,8 @@
 import { getImageUrl } from "@/lib/utils";
 import { Movie } from "@/types/movie";
+import { useRouter } from "expo-router";
 import React from "react";
-import { View, Image, Pressable, Text } from "react-native";
+import { Image, Pressable, Text, View } from "react-native";
 
 const CARD_WIDTH = 140;
 
@@ -18,12 +19,25 @@ export default function MovieCard({
   size = "normal",
   customWidth,
 }: MovieCardProps) {
+  const router = useRouter();
   const width = customWidth ?? (size === "large" ? 160 : CARD_WIDTH);
   const height = width * 1.5;
 
+  const handlePress = () => {
+    if (onPress) {
+      onPress();
+    } else {
+      console.log("Navigating to movie detail:", movie.slug);
+      router.push({
+        pathname: "/(root)/movie-detail/[slug]",
+        params: { slug: movie.slug },
+      });
+    }
+  };
+
   return (
     <Pressable
-      onPress={onPress}
+      onPress={handlePress}
       className="active:opacity-80"
       style={{ width }}
     >

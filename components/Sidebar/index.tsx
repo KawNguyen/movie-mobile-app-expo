@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   Animated,
   Dimensions,
+  Easing,
   Modal,
   Pressable,
   ScrollView,
@@ -13,6 +14,7 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import QtifulLogo from "../QtifulLogo";
 
 const SIDEBAR_WIDTH = Dimensions.get("window").width * 0.78;
 
@@ -32,7 +34,7 @@ function NavItemRow({ item, onClose }: { item: NavItem; onClose: () => void }) {
   const navigate = (url: string, title: string) => {
     onClose();
     if (url === "/") {
-      router.push("/(root)/index");
+      router.push("/");
       return;
     }
     const path = url.replace(/^\//, "");
@@ -165,9 +167,9 @@ export default function Sidebar({ visible, onClose }: SidebarProps) {
       >
         <SafeAreaView className="flex-1" edges={["top", "bottom"]}>
           {/* Sidebar Header */}
-          <View className="flex-row items-center justify-between px-5 py-4 border-b border-neutral-800">
+          <View className="flex-row items-center justify-between px-5 py-3 border-b border-neutral-800">
             <Text className="text-red-600 text-xl font-bold tracking-wider">
-              MOVIEAPP
+              <QtifulLogo />
             </Text>
             <TouchableOpacity
               onPress={onClose}

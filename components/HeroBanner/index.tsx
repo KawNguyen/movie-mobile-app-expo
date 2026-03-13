@@ -1,16 +1,17 @@
-import React, { useRef, useState, useEffect } from "react";
+import { getImageUrl } from "@/lib/utils";
+import { useRouter } from "expo-router";
+import { Play, Plus } from "lucide-react-native";
+import React, { useEffect, useRef, useState } from "react";
 import {
-  View,
-  Image,
-  Dimensions,
-  Pressable,
-  FlatList,
   Animated,
+  Dimensions,
+  FlatList,
+  Image,
+  Pressable,
   Text,
+  View,
 } from "react-native";
 import { Movie } from "../../types/movie";
-import { Play, Plus } from "lucide-react-native";
-import { getImageUrl } from "@/lib/utils";
 
 const { width: SCREEN_WIDTH } = Dimensions.get("window");
 const IMAGE_HEIGHT = Math.round(SCREEN_WIDTH * 0.62);
@@ -28,6 +29,7 @@ export default function HeroBanner({
   onPlay,
   onAddToList,
 }: HeroSectionProps) {
+  const router = useRouter();
   const [activeIndex, setActiveIndex] = useState(0);
   const flatListRef = useRef<FlatList<Movie>>(null);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -96,7 +98,15 @@ export default function HeroBanner({
   return (
     <View className="bg-black">
       {/* Image area */}
-      <View style={{ width: SCREEN_WIDTH, height: IMAGE_HEIGHT }}>
+      <Pressable
+        onPress={() => {
+          router.push({
+            pathname: "/(root)/movie-detail/[slug]",
+            params: { slug: movie.slug },
+          });
+        }}
+        style={{ width: SCREEN_WIDTH, height: IMAGE_HEIGHT }}
+      >
         <FlatList
           ref={flatListRef}
           data={movies}
@@ -143,7 +153,16 @@ export default function HeroBanner({
 
           <View className="flex-row gap-2.5">
             <Pressable
-              onPress={() => onPlay?.(movie)}
+              onPress={() => {
+                if (onPlay) {
+                  onPlay(movie);
+                } else {
+                  router.push({
+                    pathname: "/(root)/movie-detail/[slug]",
+                    params: { slug: movie.slug },
+                  });
+                }
+              }}
               className="flex-1 flex-row items-center justify-center bg-[#dc2626] py-[11px] rounded-lg gap-2 active:opacity-80"
             >
               <Play size={16} color="white" fill="white" />
@@ -187,7 +206,7 @@ export default function HeroBanner({
             ))}
           </View>
         </View>
-      </View>
+      </Pressable>
     </View>
   );
 }

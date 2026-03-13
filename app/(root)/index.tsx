@@ -60,23 +60,24 @@ export default function HomeScreen() {
         visible={sidebarVisible}
         onClose={() => setSidebarVisible(false)}
       />
-      <ScrollView className="flex-1" showsVerticalScrollIndicator={false}>
-        {/* Header */}
-        <View className="flex-row items-center justify-between px-4 py-3">
-          <View className="flex-row items-center gap-3">
-            <TouchableOpacity
-              activeOpacity={0.7}
-              onPress={() => setSidebarVisible(true)}
-            >
-              <Menu color="white" size={24} />
-            </TouchableOpacity>
-            <QtifulLogo />
-          </View>
-          <TouchableOpacity activeOpacity={0.7}>
-            <Search color="white" size={22} />
-          </TouchableOpacity>
-        </View>
 
+      {/* Fixed Header */}
+      <View className="absolute top-0 left-0 right-0 z-10 bg-black flex-row items-center justify-between px-4 py-3">
+        <View className="flex-row items-center gap-3">
+          <TouchableOpacity
+            activeOpacity={0.7}
+            onPress={() => setSidebarVisible(true)}
+          >
+            <Menu color="white" size={24} />
+          </TouchableOpacity>
+          <QtifulLogo />
+        </View>
+        <TouchableOpacity activeOpacity={0.7}>
+          <Search color="white" size={22} />
+        </TouchableOpacity>
+      </View>
+
+      <ScrollView className="flex-1 pt-16" showsVerticalScrollIndicator={false}>
         {/* Hero Banner */}
         {newMoviesData?.items && newMoviesData.items.length > 0 && (
           <HeroBanner movies={newMoviesData.items.slice(0, 7)} />

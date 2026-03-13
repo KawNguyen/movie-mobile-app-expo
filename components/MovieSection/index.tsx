@@ -33,7 +33,10 @@ export default function MovieSection({
       <FlatList
         data={movies}
         renderItem={({ item }) => (
-          <MovieCard movie={item} onPress={() => onMoviePress?.(item)} />
+          <MovieCard
+            movie={item}
+            onPress={onMoviePress ? () => onMoviePress(item) : undefined}
+          />
         )}
         keyExtractor={(item) => item._id}
         horizontal

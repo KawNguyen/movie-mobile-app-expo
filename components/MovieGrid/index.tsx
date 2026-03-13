@@ -43,7 +43,7 @@ export default function MovieGrid({
         <MovieCard
           movie={item}
           customWidth={GRID_CARD_WIDTH}
-          onPress={() => onMoviePress?.(item)}
+          onPress={onMoviePress ? () => onMoviePress(item) : undefined}
         />
       )}
     />
