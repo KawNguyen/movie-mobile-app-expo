@@ -54,9 +54,13 @@ export const movieService = {
     return res.data;
   },
 
-  searchMovies: async (keyword: string, limit: number = 20) => {
+  searchMovies: async (
+    keyword: string,
+    page: number = 1,
+    limit: number = 12,
+  ) => {
     const res = await axiosInstance.get("/v1/api/tim-kiem", {
-      params: { keyword, limit },
+      params: { keyword, page, limit },
     });
     return res.data;
   },

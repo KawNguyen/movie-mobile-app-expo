@@ -167,10 +167,10 @@ export default function Sidebar({ visible, onClose }: SidebarProps) {
       >
         <SafeAreaView className="flex-1" edges={["top", "bottom"]}>
           {/* Sidebar Header */}
-          <View className="flex-row items-center justify-between px-5 py-3 border-b border-neutral-800">
-            <Text className="text-red-600 text-xl font-bold tracking-wider">
+          <View className="flex-row items-center justify-between px-5 py-2 border-b border-neutral-800">
+            <View className="w-20 flex-shrink-0">
               <QtifulLogo />
-            </Text>
+            </View>
             <TouchableOpacity
               onPress={onClose}
               activeOpacity={0.7}

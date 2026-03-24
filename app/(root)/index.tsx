@@ -1,6 +1,7 @@
 import HeroBanner from "@/components/HeroBanner";
 import MovieSection from "@/components/MovieSection";
 import QtifulLogo from "@/components/QtifulLogo";
+import SearchSidebar from "@/components/SearchSidebar";
 import Sidebar from "@/components/Sidebar";
 import { movieService } from "@/services/movie.service";
 import { useQuery } from "@tanstack/react-query";
@@ -17,6 +18,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function HomeScreen() {
   const [sidebarVisible, setSidebarVisible] = useState(false);
+  const [searchSidebarVisible, setSearchSidebarVisible] = useState(false);
   const router = useRouter();
 
   const { data: newMoviesData, isLoading } = useQuery({
@@ -55,29 +57,45 @@ export default function HomeScreen() {
   }
 
   return (
-    <SafeAreaView className="flex-1 bg-black" edges={["top"]}>
+    <View className="flex-1 bg-black">
       <Sidebar
         visible={sidebarVisible}
         onClose={() => setSidebarVisible(false)}
       />
 
+      <SearchSidebar
+        visible={searchSidebarVisible}
+        onClose={() => setSearchSidebarVisible(false)}
+        onSelectMovie={(slug) => {
+          router.push({
+            pathname: "/movie-detail/[slug]",
+            params: { slug },
+          });
+        }}
+      />
+
       {/* Fixed Header */}
-      <View className="absolute top-0 left-0 right-0 z-10 bg-black flex-row items-center justify-between px-4 py-3">
-        <View className="flex-row items-center gap-3">
+      <SafeAreaView className="bg-black z-50" edges={["top"]}>
+        <View className="bg-black flex-row items-center justify-between px-4 py-3">
+          <View className="flex-row items-center gap-3">
+            <TouchableOpacity
+              activeOpacity={0.7}
+              onPress={() => setSidebarVisible(true)}
+            >
+              <Menu color="white" size={24} />
+            </TouchableOpacity>
+            <QtifulLogo />
+          </View>
           <TouchableOpacity
             activeOpacity={0.7}
-            onPress={() => setSidebarVisible(true)}
+            onPress={() => setSearchSidebarVisible(true)}
           >
-            <Menu color="white" size={24} />
+            <Search color="white" size={22} />
           </TouchableOpacity>
-          <QtifulLogo />
         </View>
-        <TouchableOpacity activeOpacity={0.7}>
-          <Search color="white" size={22} />
-        </TouchableOpacity>
-      </View>
+      </SafeAreaView>
 
-      <ScrollView className="flex-1 pt-16" showsVerticalScrollIndicator={false}>
+      <ScrollView className="flex-1" showsVerticalScrollIndicator={false}>
         {/* Hero Banner */}
         {newMoviesData?.items && newMoviesData.items.length > 0 && (
           <HeroBanner movies={newMoviesData.items.slice(0, 7)} />
@@ -122,6 +140,6 @@ export default function HomeScreen() {
 
         <View className="h-8" />
       </ScrollView>
-    </SafeAreaView>
+    </View>
   );
 }
